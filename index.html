@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p class="subtitle">AI 帮孩子生成专属识字小报</p>
+        </header>
+
+        <main class="main-content">
+            <!-- API Key 设置区域 -->
+            <section class="api-section card">
+                <h2>🔑 API 设置</h2>
+                <div class="form-group">
+                    <label for="apiKey">请输入您的 API Key：</label>
+                    <input type="password" id="apiKey" placeholder="输入 Nano Banana Pro API Key">
+                    <small>API Key 将在本地保存，不会发送给服务器</small>
+                </div>
+            </section>
+
+            <!-- 输入表单区域 -->
+            <section class="input-section card">
+                <h2>📝 创建小报</h2>
+                <div class="form-group">
+                    <label for="theme">主题/场景：</label>
+                    <select id="theme">
+                        <option value="">请选择场景...</option>
+                        <option value="超市">超市</option>
+                        <option value="医院">医院</option>
+                        <option value="公园">公园</option>
+                        <option value="学校">学校</option>
+                        <option value="餐厅">餐厅</option>
+                        <option value="图书馆">图书馆</option>
+                        <option value="农场">农场</option>
+                        <option value="动物园">动物园</option>
+                        <option value="海滩">海滩</option>
+                        <option value="火车站">火车站</option>
+                        <option value="飞机场">飞机场</option>
+                        <option value="消防站">消防站</option>
+                        <option value="警察局">警察局</option>
+                        <option value="理发店">理发店</option>
+                        <option value="水果店">水果店</option>
+                        <option value="面包店">面包店</option>
+                        <option value="书店">书店</option>
+                        <option value="花店">花店</option>
+                        <option value="汽车站">汽车站</option>
+                        <option value="游泳池">游泳池</option>
+                        <option value="custom">自定义...</option>
+                    </select>
+                    <input type="text" id="customTheme" class="hidden" placeholder="请输入自定义场景">
+                </div>
+
+                <div class="form-group">
+                    <label for="title">小报标题：</label>
+                    <input type="text" id="title" placeholder="例如：《走进超市》《快乐医院》">
+                </div>
+
+                <button id="generateBtn" class="btn btn-primary">✨ 生成小报</button>
+            </section>
+
+            <!-- 词汇联想区域 -->
+            <section id="vocabSection" class="vocab-section card hidden">
+                <h2>📚 联想词汇</h2>
+                <p class="hint">以下是系统根据您选择的主题联想的词汇：</p>
+
+                <div class="vocab-tabs">
+                    <button class="tab-btn active" data-type="core">核心角色</button>
+                    <button class="tab-btn" data-type="items">常见物品</button>
+                    <button class="tab-btn" data-type="environment">环境装饰</button>
+                </div>
+
+                <div id="vocabList" class="vocab-list">
+                    <!-- 词汇将动态插入 -->
+                </div>
+
+                <div class="vocab-actions">
+                    <button id="regenerateVocab" class="btn btn-secondary">🔄 重新联想</button>
+                    <button id="confirmVocab" class="btn btn-primary">✓ 确认词汇</button>
+                </div>
+            </section>
+
+            <!-- 提示词预览区域 -->
+            <section id="promptSection" class="prompt-section card hidden">
+                <h2>📋 生成提示词</h2>
+                <pre id="promptPreview"></pre>
+                <div class="prompt-actions">
+                    <button id="copyPrompt" class="btn btn-secondary">📋 复制提示词</button>
+                    <button id="generateImage" class="btn btn-primary">🎨 生成图片</button>
+                </div>
+            </section>
+
+            <!-- 生成状态区域 -->
+            <section id="statusSection" class="status-section card hidden">
+                <h2>⏳ 生成状态</h2>
+                <div class="status-indicator">
+                    <div class="spinner"></div>
+                    <span id="statusText">正在创建任务...</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section id="resultSection" class="result-section card hidden">
+                <h2>🎉 生成完成！</h2>
+                <div class="result-image">
+                    <img id="resultImg" src="" alt="生成的儿童识字小报">
+                </div>
+                <div class="result-actions">
+                    <button id="downloadBtn" class="btn btn-primary">💾 下载图片</button>
+                    <button id="restartBtn" class="btn btn-secondary">🔄 创建新小报</button>
+                </div>
+            </section>
+
+            <!-- 错误提示 -->
+            <div id="errorToast" class="toast toast-error hidden">
+                <span id="errorMessage"></span>
+                <button class="toast-close">&times;</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Nano Banana Pro AI</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
